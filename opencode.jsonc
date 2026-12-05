@@ -8,11 +8,20 @@
       },
       "jupyter": {
         "type": "local",
-        "command": ["pixi", "run", "uvx", "jupyter-mcp-server@latest"],
+        "command": [
+          "/home/joelG/TOML/portfolio-ML/.pixi/envs/default/bin/uvx",
+          "--python",
+          "/home/joelG/TOML/portfolio-ML/.pixi/envs/default/bin/python",
+          "mcp-jupyter-notebook",
+          "--mode",
+          "local",
+          "--notebook-path",
+          "bc_proxy_starter.ipynb",
+          "--collaboration-mode",
+          "disabled"
+        ],
         "environment": {
-          "JUPYTER_URL": "localhost:8888",
-          "JUPYTER_TOKEN": "bc-proxy-dev",
-          "ALLOW_IMG_OUTPUT": "true"
+          "JUPYTER_PATH": "/home/joelG/TOML/portfolio-ML/.pixi/envs/default/share/jupyter"
         },
         "timeout": {
           "startup": 120000
