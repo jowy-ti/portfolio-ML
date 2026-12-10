@@ -16,7 +16,7 @@
           "--mode",
           "local",
           "--notebook-path",
-          "src/00_part0_data_and_exploration.ipynb",
+          "src/00_part0_common_core.ipynb",
           "--collaboration-mode",
           "disabled"
         ],

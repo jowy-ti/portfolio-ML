@@ -2,8 +2,8 @@
 
 ## Project shape
 
-- Notebook suite under `src/`: Part 0 is split into data/EDA and split/baselines notebooks; Modules A–D and Part E each have one notebook. Start with `00_part0_data_and_exploration.ipynb`.
-- Shared data/feature/split/metric code is in `src/bc_proxy_common.py`; notebooks orchestrate and add analysis.
+- Notebook suite under `src/`: one Part 0 notebook (`00_part0_common_core.ipynb`), one notebook per module A–D, and one Part E notebook.
+- Part 0 keeps the original starter structure and code, with only the minimum loader changes for the clean CSV. Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
 - The root `bc_proxy_starter.ipynb` is the original reference. Do not edit it; work in `src/`.
 - No test suite. Keep the project notebook-based unless the user asks otherwise.
 - Assignment is **Option 2**: complete Part 0, Modules A–D, and Part E. No reports. D4 is optional.
@@ -17,13 +17,13 @@
 - Do not add PyTorch until Module D begins; the current environment is deliberately lightweight.
 - CPU-only machine (12 cores, ~15 GB RAM). Keep models CPU-sized; subsample before GP/kernel work.
 - Start the UI with `pixi run lab` → `http://localhost:8888/lab?token=bc-proxy-dev`.
-- No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/00_part0_data_and_exploration.ipynb`.
+- No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/00_part0_common_core.ipynb`.
 
 ## MCP tooling
 
 - `opencode.jsonc` configures **context7** (library docs) and **jupyter**.
 - Jupyter MCP uses `mcp-jupyter-notebook` in local-kernel mode; it does **not** require JupyterLab to be running.
-- It opens `src/00_part0_data_and_exploration.ipynb` via `--notebook-path`. Use `notebook_open` for the other notebooks; update the default if the entry notebook changes.
+- It opens `src/00_part0_common_core.ipynb` via `--notebook-path`. Use `notebook_open` for the other notebooks; update the default if the entry notebook changes.
 - The config uses absolute paths to this checkout. Moving the repo requires updating the `uvx`/`python` paths.
 - `JUPYTER_PATH` points at `.pixi/envs/default/share/jupyter` so the MCP server finds the `python3` kernelspec. Do not remove it.
 - Prefer Jupyter MCP tools for notebook reads, edits, and execution. Do not hand-edit `.ipynb` JSON while it is open; use `notebook_code_execute` for quick checks that should not add cells.
@@ -34,8 +34,9 @@
 - Use `Report-2-BlackCarbon-proxy-data-clean.csv`; it is already cleaned.
 - Format: `;`-separated, ISO UTC dates, short column names (`BC`, `UFP`, `PM10`, …, `T`, `RH`), 4,196 rows, no missing values.
 - The PDF says 4,223 rows; the actual CSV has 4,196.
-- **Do not run** the starter's Section 1.1 `parse_mixed_dates` or Section 1.2 `blank_repeated_blocks`. They target the old messy file: the date parser fails on ISO timestamps and the block cleaner can mutate already-clean data.
-- `src/bc_proxy_common.py` already loads the clean CSV and parses with `pd.to_datetime(..., utc=True)`; do not reintroduce the old starter path.
+- Part 0 keeps the starter's original `parse_mixed_dates` function for reference but does not call it; the clean file is parsed with `pd.to_datetime(..., utc=True)`.
+- The original `blank_repeated_blocks` audit runs on the clean file and should flag zero copied values.
+- `src/bc_proxy_common.py` loads the clean CSV for the module notebooks; Part 0 has its own loader.
 - There are 47 gaps longer than one hour, including a 96-day April–July break and a 20-day August gap. Use `segment`; skip windows that cross segment boundaries.
 
 ### Fixed split (do not change)
@@ -58,8 +59,8 @@
 
 ## Working conventions
 
-- Keep the shared pipeline in `src/bc_proxy_common.py`; keep module-specific code and analysis in the notebooks. No `pytest`.
-- Keep the bootstrap cell in each notebook: it adds `src/` to `sys.path` and calls `prepare()`.
+- Part 0 is standalone; keep its split code as the reference. Modules A–D and Part E use `src/bc_proxy_common.py`; keep the shared split consistent with Part 0. No `pytest`.
+- Keep the bootstrap cell in the module notebooks: it adds `src/` to `sys.path` and calls `prepare()`. Part 0 does not use it.
 - Notebooks have separate kernels. Part E must refit final models or load saved artifacts; it cannot see module-notebook variables.
 - Preserve the notebook order documented in `src/README.md` and add markdown interpretation under figures and experiments.
 - Fix seeds (`SEED = 42`); fit scalers inside training folds/CV pipelines only.
