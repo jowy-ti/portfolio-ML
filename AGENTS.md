@@ -17,6 +17,7 @@
 - Do not add PyTorch until Module D begins; the current environment is deliberately lightweight.
 - CPU-only machine (12 cores, ~15 GB RAM). Keep models CPU-sized; subsample before GP/kernel work.
 - Start the UI with `pixi run lab` → `http://localhost:8888/lab?token=bc-proxy-dev`.
+- VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)") and the notebooks pin it in `metadata.kernelspec`. `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
 - No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/00_part0_common_core.ipynb`.
 
 ## MCP tooling

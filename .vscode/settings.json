@@ -1,0 +1,15 @@
+{
+  // Use the Pixi environment (pixi.toml -> `.pixi/envs/default`) everywhere in VS Code.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.pixi/envs/default/bin/python",
+  "python.terminal.activateEnvironment": true,
+
+  // Notebooks live in src/ but resolve data paths from their own location,
+  // so pinning the notebook root keeps relative paths predictable.
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+  // Keep the kernel picker focused on this project's interpreter.
+  "jupyter.kernels.excludePythonEnvironments": [
+    "/usr/bin/python3",
+    "/usr/bin/python3.12"
+  ]
+}

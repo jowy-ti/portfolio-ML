@@ -9,6 +9,14 @@ version = "0.1.0"
 # Start the JupyterLab UI. The Jupyter MCP server uses its own local kernel.
 lab = "jupyter lab --port 8888 --IdentityProvider.token bc-proxy-dev"
 
+# Register this Pixi environment as a user Jupyter kernel named "Python (portfolio-ML)".
+# The notebooks pin that kernel in their metadata, so VS Code picks it automatically.
+# Idempotent: re-run after moving the checkout or recreating the environment.
+kernel = "python -m ipykernel install --user --name portfolio-ml --display-name 'Python (portfolio-ML)'"
+
+# Open the repository in VS Code (Remote-WSL from a WSL shell).
+vscode = "code ."
+
 [dependencies]
 python = "3.12.*"
 numpy = "*"

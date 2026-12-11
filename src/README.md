@@ -21,6 +21,16 @@ Launch JupyterLab from the repository root:
 pixi run lab
 ```
 
+## VS Code (one-time setup)
+
+The Pixi environment is registered as a user Jupyter kernel called **Python (portfolio-ML)**, and every notebook here pins it in `metadata.kernelspec`, so VS Code selects it automatically — no kernel picking per notebook.
+
+1. Re-register the kernel only if the checkout moved or the environment was recreated: `pixi run kernel`.
+2. Open the folder over **WSL Remote** (`Ctrl+Shift+P` → `WSL: Reopen Folder in WSL`). The kernel is a Linux binary, so do not open the folder through a Windows `\\wsl$\...` path.
+3. Install the recommended extensions when prompted (`ms-vscode-remote.remote-wsl`, `ms-python.python`, `ms-toolsai.jupyter`).
+
+`.vscode/settings.json` points `python.defaultInterpreterPath` at `.pixi/envs/default/bin/python` and pins `jupyter.notebookFileRoot` to the repository root. Data paths resolve from the notebook/helper file location, so the working directory does not matter.
+
 The original `bc_proxy_starter.ipynb` at the repository root is kept as a reference.
 
 Notebooks have separate kernels. Part E must refit final models or load saved artifacts; it cannot see variables from the module notebooks.
