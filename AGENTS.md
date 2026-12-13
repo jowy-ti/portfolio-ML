@@ -2,7 +2,7 @@
 
 ## Project shape
 
-- Notebook suite under `src/`: one Part 0 notebook (`00_part0_common_core.ipynb`), one notebook per module A–D, and one Part E notebook.
+- Notebook suite under `src/`: one Part 0 notebook (`0_common_core.ipynb`), one notebook per module A–D (`A_linear_models.ipynb` … `D_neural_networks.ipynb`), and one Part E notebook (`E_synthesis.ipynb`).
 - Part 0 keeps the original starter structure and code, with only the minimum loader changes for the clean CSV. Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
 - The root `bc_proxy_starter.ipynb` is the original reference. Do not edit it; work in `src/`.
 - No test suite. Keep the project notebook-based unless the user asks otherwise.
@@ -18,13 +18,13 @@
 - CPU-only machine (12 cores, ~15 GB RAM). Keep models CPU-sized; subsample before GP/kernel work.
 - Start the UI with `pixi run lab` → `http://localhost:8888/lab?token=bc-proxy-dev`.
 - VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)") and the notebooks pin it in `metadata.kernelspec`. `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
-- No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/00_part0_common_core.ipynb`.
+- No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/0_common_core.ipynb`.
 
 ## MCP tooling
 
 - `opencode.jsonc` configures **context7** (library docs) and **jupyter**.
 - Jupyter MCP uses `mcp-jupyter-notebook` in local-kernel mode; it does **not** require JupyterLab to be running.
-- It opens `src/00_part0_common_core.ipynb` via `--notebook-path`. Use `notebook_open` for the other notebooks; update the default if the entry notebook changes.
+- It opens `src/0_common_core.ipynb` via `--notebook-path`. Use `notebook_open` for the other notebooks; update the default if the entry notebook changes.
 - The config uses absolute paths to this checkout. Moving the repo requires updating the `uvx`/`python` paths.
 - `JUPYTER_PATH` points at `.pixi/envs/default/share/jupyter` so the MCP server finds the `python3` kernelspec. Do not remove it.
 - Prefer Jupyter MCP tools for notebook reads, edits, and execution. Do not hand-edit `.ipynb` JSON while it is open; use `notebook_code_execute` for quick checks that should not add cells.
