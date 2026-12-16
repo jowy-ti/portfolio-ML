@@ -3,7 +3,8 @@
 ## Project shape
 
 - Notebook suite under `src/`: one Part 0 notebook (`0_common_core.ipynb`), one notebook per module A–D (`A_linear_models.ipynb` … `D_neural_networks.ipynb`), and one Part E notebook (`E_synthesis.ipynb`).
-- Part 0 keeps the original starter structure and code, with only the minimum loader changes for the clean CSV. Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
+- Part 0 is complete and executed. It keeps the starter's Part 0 section order but includes the clean-CSV loader, completed EDA answers, BC-unit baselines, and the six-protocol linear/RF experiment. Module A material lives in `A_linear_models.ipynb`.
+- Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
 - The root `bc_proxy_starter.ipynb` is the original reference. Do not edit it; work in `src/`.
 - No test suite. Keep the project notebook-based unless the user asks otherwise.
 - Assignment is **Option 2**: complete Part 0, Modules A–D, and Part E. No reports. D4 is optional.
@@ -13,11 +14,11 @@
 
 - Always run Python through Pixi: `pixi run python ...`. System Python 3.15 does not have project dependencies.
 - `pixi install` recreates the environment; `pixi.lock` is committed.
-- Python 3.12 with numpy, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn, jupyterlab, ipykernel, nbconvert.
+- Python 3.12 with numpy, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn, jupyterlab, ipykernel, nbconvert, uv.
 - Do not add PyTorch until Module D begins; the current environment is deliberately lightweight.
 - CPU-only machine (12 cores, ~15 GB RAM). Keep models CPU-sized; subsample before GP/kernel work.
 - Start the UI with `pixi run lab` → `http://localhost:8888/lab?token=bc-proxy-dev`.
-- VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)") and the notebooks pin it in `metadata.kernelspec`. `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
+- VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)"). `C_ensembles.ipynb`, `D_neural_networks.ipynb`, and `E_synthesis.ipynb` pin it in `metadata.kernelspec`; `0_common_core.ipynb`, `A_linear_models.ipynb`, and `B_kernel_methods.ipynb` currently use `python3` (re-pin if automatic selection is needed). `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
 - No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/0_common_core.ipynb`.
 
 ## MCP tooling
@@ -64,6 +65,7 @@
 - Keep the bootstrap cell in the module notebooks: it adds `src/` to `sys.path` and calls `prepare()`. Part 0 does not use it.
 - Notebooks have separate kernels. Part E must refit final models or load saved artifacts; it cannot see module-notebook variables.
 - Preserve the notebook order documented in `src/README.md` and add markdown interpretation under figures and experiments.
-- Fix seeds (`SEED = 42`); fit scalers inside training folds/CV pipelines only.
+- Fix seeds (`SEED = 42`); never fit scalers on validation/test data. The module notebooks currently scale once on the training split (`Xs_train`); if a CV experiment must be strictly fold-isolated, wrap the scaler in a pipeline.
+- Kernel methods: `KernelRidge` RBF uses `gamma = 1/(2*l**2)` to match GP `RBF(length_scale=l)`. `KernelRidge` accepts pairwise-kernel strings/callables; `GaussianProcessRegressor` uses kernel objects from `sklearn.gaussian_process.kernels`. Do not double-count noise: use GP `alpha` or `WhiteKernel`, with tiny `alpha` only as numerical jitter when `WhiteKernel` is present.
 - Use UTC for hour/day-of-week features.
 - `.pixi/` and Jupyter checkpoints are ignored by Git.

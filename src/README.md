@@ -11,7 +11,7 @@ Run these in order. Each notebook can be opened and executed independently.
 | `D_neural_networks.ipynb` | Module D |
 | `E_synthesis.ipynb` | Part E |
 
-Part 0 keeps the original starter structure and code, with only the minimum loader changes needed for `Report-2-BlackCarbon-proxy-data-clean.csv` (ISO dates and the clean-file path).
+Part 0 is complete and uses `Report-2-BlackCarbon-proxy-data-clean.csv`. It includes the EDA answers, BC-unit baselines, and the six-protocol linear/RF validation experiment.
 
 Modules A–D and Part E use shared loading, feature, split, scaling, metric and protocol helpers from `bc_proxy_common.py`. Keep the bootstrap cell in those notebooks: it adds this directory to `sys.path` and calls `prepare()`.
 
@@ -23,7 +23,7 @@ pixi run lab
 
 ## VS Code (one-time setup)
 
-The Pixi environment is registered as a user Jupyter kernel called **Python (portfolio-ML)**, and every notebook here pins it in `metadata.kernelspec`, so VS Code selects it automatically — no kernel picking per notebook.
+The Pixi environment is registered as a user Jupyter kernel called **Python (portfolio-ML)**. `C_ensembles.ipynb`, `D_neural_networks.ipynb`, and `E_synthesis.ipynb` pin it in `metadata.kernelspec`; `0_common_core.ipynb`, `A_linear_models.ipynb`, and `B_kernel_methods.ipynb` currently use `python3` (re-pin if you want VS Code to select it automatically).
 
 1. Re-register the kernel only if the checkout moved or the environment was recreated: `pixi run kernel`.
 2. Open the folder over **WSL Remote** (`Ctrl+Shift+P` → `WSL: Reopen Folder in WSL`). The kernel is a Linux binary, so do not open the folder through a Windows `\\wsl$\...` path.
