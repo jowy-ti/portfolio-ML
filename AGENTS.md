@@ -4,6 +4,7 @@
 
 - Notebook suite under `src/`: one Part 0 notebook (`0_common_core.ipynb`), one notebook per module A–D (`A_linear_models.ipynb` … `D_neural_networks.ipynb`), and one Part E notebook (`E_synthesis.ipynb`).
 - Part 0 is complete and executed. It keeps the starter's Part 0 section order but includes the clean-CSV loader, completed EDA answers, BC-unit baselines, and the six-protocol linear/RF experiment. Module A material lives in `A_linear_models.ipynb`.
+- Modules A, B, and C are complete and executed with markdown interpretations. Module D is in progress: D1–D3 are complete and executed; D4 remains. Part E is still a stub.
 - Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
 - The root `bc_proxy_starter.ipynb` is the original reference. Do not edit it; work in `src/`.
 - No test suite. Keep the project notebook-based unless the user asks otherwise.
@@ -14,16 +15,16 @@
 
 - Always run Python through Pixi: `pixi run python ...`. System Python 3.15 does not have project dependencies.
 - `pixi install` recreates the environment; `pixi.lock` is committed.
-- Python 3.12 with numpy, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn, jupyterlab, ipykernel, nbconvert, uv.
-- Do not add PyTorch until Module D begins; the current environment is deliberately lightweight.
+- Python 3.12 with numpy, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn, jupyterlab, ipykernel, nbconvert, uv, and pytorch-cpu (CPU-only).
 - CPU-only machine (12 cores, ~15 GB RAM). Keep models CPU-sized; subsample before GP/kernel work.
 - Start the UI with `pixi run lab` → `http://localhost:8888/lab?token=bc-proxy-dev`.
-- VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)"). `C_ensembles.ipynb`, `D_neural_networks.ipynb`, and `E_synthesis.ipynb` pin it in `metadata.kernelspec`; `0_common_core.ipynb`, `A_linear_models.ipynb`, and `B_kernel_methods.ipynb` currently use `python3` (re-pin if automatic selection is needed). `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
+- VS Code: the Pixi env is registered as the user kernelspec `portfolio-ml` (display name "Python (portfolio-ML)"). `D_neural_networks.ipynb` and `E_synthesis.ipynb` pin it in `metadata.kernelspec`; `0_common_core.ipynb`, `A_linear_models.ipynb`, `B_kernel_methods.ipynb`, and `C_ensembles.ipynb` currently use `python3` (re-pin if automatic selection is needed). `pixi run kernel` re-registers it after a move or env rebuild; `.vscode/settings.json` sets the interpreter path. Open the repo over WSL Remote, not via `\\wsl$`.
 - No tests exist. Verify by executing the relevant notebook top-to-bottom, e.g. `pixi run jupyter nbconvert --to notebook --execute --output-dir /tmp/opencode/executed src/0_common_core.ipynb`.
 
 ## MCP tooling
 
 - `opencode.jsonc` configures **context7** (library docs) and **jupyter**.
+- Do not install or re-enable OpenCode plugins (including the removed auto-resume plugin). Keep no project plugins and `"plugins": []` in the global config; MCP servers in `opencode.jsonc` are separate and stay configured.
 - Jupyter MCP uses `mcp-jupyter-notebook` in local-kernel mode; it does **not** require JupyterLab to be running.
 - It opens `src/0_common_core.ipynb` via `--notebook-path`. Use `notebook_open` for the other notebooks; update the default if the entry notebook changes.
 - The config uses absolute paths to this checkout. Moving the repo requires updating the `uvx`/`python` paths.
