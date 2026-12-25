@@ -4,7 +4,7 @@
 
 - Notebook suite under `src/`: one Part 0 notebook (`0_common_core.ipynb`), one notebook per module A–D (`A_linear_models.ipynb` … `D_neural_networks.ipynb`), and one Part E notebook (`E_synthesis.ipynb`).
 - Part 0 is complete and executed. It keeps the starter's Part 0 section order but includes the clean-CSV loader, completed EDA answers, BC-unit baselines, and the six-protocol linear/RF experiment. Module A material lives in `A_linear_models.ipynb`.
-- Modules A, B, and C are complete and executed with markdown interpretations. Module D is complete and executed (including optional D4). Part E is in progress: E1 is complete; E2–E4 remain.
+- Modules A, B, and C are complete and executed with markdown interpretations. Module D is complete and executed (including optional D4). Part E is in progress: E1–E3 are complete; E4 remains.
 - Modules A–D and Part E use shared code from `src/bc_proxy_common.py`.
 - The root `bc_proxy_starter.ipynb` is the original reference. Do not edit it; work in `src/`.
 - No test suite. Keep the project notebook-based unless the user asks otherwise.
